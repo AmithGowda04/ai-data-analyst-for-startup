@@ -86,4 +86,8 @@ the metrics table.
   first, but new tables or columns still need descriptions to be useful.
 - **Users:** free-tier LLM rate limits and the 2-core Airflow host would be the first bottlenecks;
   add a question cache, a queue and a proper executor.
+<<<<<<< HEAD
 - **Cost control:** the per-query byte cap and dry run stay, plus per-user quotas.
+=======
+- **Cost control:** the per-query byte cap and dry run stay, plus per-user quotas.
+>>>>>>> 03ab37a (README, results summary, CI, pinned requirements)
