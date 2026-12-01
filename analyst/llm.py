@@ -21,6 +21,9 @@ def _get_client():
 
 
 def _models():
+    forced = os.environ.get("LLM_MODEL_OVERRIDE", "").strip()
+    if forced:
+        return [forced]
     primary = os.environ.get("LLM_MODEL", "").strip()
     fallbacks = [m.strip() for m in os.environ.get("LLM_FALLBACK_MODELS", "").split(",")]
     return [m for m in [primary] + fallbacks if m]
