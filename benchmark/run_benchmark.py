@@ -11,6 +11,7 @@ import os
 import statistics
 import sys
 import time
+import re
 from decimal import Decimal
 
 from dotenv import load_dotenv
@@ -45,7 +46,10 @@ def cell(v):
         return str(v)
     if isinstance(v, (int, float, Decimal)):
         return float(v)
-    return str(v)
+    s = v.isoformat() if isinstance(v, (datetime.date, datetime.datetime)) else str(v)
+    if re.fullmatch(r"\d{4}-\d{2}", s):  # '2025-03' means the month starting 2025-03-01
+        s += "-01"
+    return s
 
 
 def table(rows):
